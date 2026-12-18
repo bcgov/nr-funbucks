@@ -7,6 +7,7 @@ Funbucks is tool for generating Fluent Bit templated configurations for servers 
 
 * node (>v20 higher)
 * podman (latest)
+* jq (for local Podman testing)
 
 ## How to generate a Fluent Bit configuration
 
@@ -186,7 +187,7 @@ For servers with many applications, use the `-a` flag to focus testing on one ap
 ```
 
 **Test with different Fluent Bit version:**
-Update `fluentBitRelease` in `config/server/localhost.json`, then regenerate and run.
+The local runner uses `fluentBitRelease` from `config/base.json`, which the localhost server also inherits. To test another version, update the base version, then regenerate and run.
 
 **Test filter parameters by overriding context:**
 ```bash
